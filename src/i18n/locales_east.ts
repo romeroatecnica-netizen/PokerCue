@@ -146,7 +146,6 @@ export const LOCALES_EAST: Record<'ar' | 'hi' | 'ru' | 'zh' | 'ja', TranslationB
     loadSimBtn: 'تحميل',
     deleteSimBtn: 'حذف',
 
-    adLabel: 'مساحة إعلانية',
     gearHeading: 'أدوات ومراجع دراسة البوكر',
     gearSubheading: 'كتب الرياضيات وأدوات الطاولة العملية للتدريب دون اتصال.',
     gearItems: [
@@ -386,7 +385,6 @@ export const LOCALES_EAST: Record<'ar' | 'hi' | 'ru' | 'zh' | 'ja', TranslationB
     loadSimBtn: 'लोड करें',
     deleteSimBtn: 'हटाएं',
 
-    adLabel: 'प्रायोजित स्थान',
     gearHeading: 'पोकर अध्ययन और अभ्यास उपकरण',
     gearSubheading: 'ऑफ़लाइन अभ्यास के लिए गणित की किताबें और टेबल उपकरण।',
     gearItems: [
@@ -626,7 +624,6 @@ export const LOCALES_EAST: Record<'ar' | 'hi' | 'ru' | 'zh' | 'ja', TranslationB
     loadSimBtn: 'Загрузить',
     deleteSimBtn: 'Удалить',
 
-    adLabel: 'Рекламный блок',
     gearHeading: 'Учебные материалы и инвентарь',
     gearSubheading: 'Книги по математике покера и аксессуары для живой практики.',
     gearItems: [
@@ -866,7 +863,6 @@ export const LOCALES_EAST: Record<'ar' | 'hi' | 'ru' | 'zh' | 'ja', TranslationB
     loadSimBtn: '加载',
     deleteSimBtn: '删除',
 
-    adLabel: '赞助展示位',
     gearHeading: '扑克数学学习与实战装备',
     gearSubheading: '适合桌面组合训练与家庭练习的理论书籍及物理道具。',
     gearItems: [
@@ -1106,7 +1102,6 @@ export const LOCALES_EAST: Record<'ar' | 'hi' | 'ru' | 'zh' | 'ja', TranslationB
     loadSimBtn: '読込',
     deleteSimBtn: '削除',
 
-    adLabel: 'スポンサー枠',
     gearHeading: 'ポーカー数学学習＆練習アイテム',
     gearSubheading: '理論書や自宅での確率ドリルに役立つ実践的なテーブル用品。',
     gearItems: [

@@ -1,31 +1,7 @@
-import React, {useState} from 'react';
-import {ChevronDown, ExternalLink} from 'lucide-react';
-import {GearItem, TranslationBundle} from '../i18n/types';
+import React from 'react';
+import {ExternalLink} from 'lucide-react';
+import {GearItem, LegalAndTrustBundle, TranslationBundle} from '../i18n/types';
 import {enforceAmazonEsAffiliateUrl} from '../utils/affiliate';
-
-export const MediaNetAdSlot: React.FC<{
-  slotId: string;
-  label: string;
-  variant: 'leaderboard' | 'bottom';
-}> = ({slotId, label, variant}) => {
-  const minHeightClass =
-    variant === 'leaderboard' ? 'min-h-[90px] sm:min-h-[100px]' : 'min-h-[120px] sm:min-h-[250px]';
-
-  return (
-    <aside
-      className={`no-print w-full bg-slate-100/80 border border-dashed border-slate-300 rounded-xl flex flex-col items-center justify-center px-4 py-3 ${minHeightClass}`}
-      aria-label={label}
-      data-ad-provider="media-net"
-      data-ad-slot={slotId}
-    >
-      {/* Media.net Ad Slot: Replace inner container with your Media.net <div id="..."> + mnet script tag */}
-      <span className="text-[11px] font-medium text-slate-500">{label}</span>
-      <div id={slotId} className="w-full max-w-[728px] flex items-center justify-center text-xs text-slate-400 mt-1">
-        Media.net · {variant === 'leaderboard' ? '728×90 / Responsive' : '970×250 / Responsive'}
-      </div>
-    </aside>
-  );
-};
 
 const GearIllustration: React.FC<{category: GearItem['category']}> = ({category}) => {
   if (category === 'book') {
@@ -115,35 +91,71 @@ export const PracticeGearSection: React.FC<{t: TranslationBundle}> = ({t}) => {
   );
 };
 
-export const EditorialGuideSection: React.FC<{t: TranslationBundle}> = ({t}) => {
+export const EditorialGuideSection: React.FC<{
+  t: TranslationBundle;
+  legal: LegalAndTrustBundle;
+}> = ({t, legal}) => {
   const bookHref = enforceAmazonEsAffiliateUrl('The Mathematics of Poker Bill Chen');
 
   return (
     <section
       id="guide"
       aria-labelledby="guide-heading"
-      className="bg-white border border-[#E2E8F0] rounded-xl p-5 sm:p-7"
+      className="bg-white border border-[#E2E8F0] rounded-xl p-5 sm:p-7 space-y-8"
     >
-      <div className="max-w-3xl mb-6">
-        <h2 id="guide-heading" className="text-xl sm:text-2xl font-bold text-slate-900">
-          {t.guideHeading}
-        </h2>
-        <p className="mt-1.5 text-sm text-slate-600">{t.guideSubheading}</p>
+      {/* Editorial Overview & Step-by-Step Guide (directly visible in initial DOM) */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-6 border-b border-slate-200">
+        <div className="lg:col-span-7 space-y-3">
+          <h2 id="guide-heading" className="text-xl sm:text-2xl font-bold text-slate-900">
+            {legal.editorialOverviewHeading}
+          </h2>
+          <p className="text-sm leading-relaxed text-slate-700">{legal.editorialOverviewP1}</p>
+          <p className="text-sm leading-relaxed text-slate-700">{legal.editorialOverviewP2}</p>
+
+          <div className="pt-2 space-y-2">
+            <h3 className="text-base font-bold text-slate-900">{t.howToTitle}</h3>
+            <ol className="list-decimal ps-5 space-y-1.5 text-sm text-slate-700">
+              {t.howToSteps.map((step) => (
+                <li key={step.name}>
+                  <span className="font-semibold text-slate-900">{step.name}:</span> {step.text}
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+
+        <div className="lg:col-span-5 p-5 bg-slate-50 border border-slate-200 rounded-xl space-y-3">
+          <h3 className="text-base font-bold text-slate-900">{legal.workedExampleHeading}</h3>
+          <p className="text-sm leading-relaxed text-slate-700">{legal.workedExampleBody}</p>
+          <ul className="list-disc ps-5 space-y-2 text-xs sm:text-sm leading-relaxed text-slate-700">
+            {legal.workedExampleBullets.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
-        {t.guideSections.map((sec) => (
-          <article key={sec.title} className="pt-4 border-t border-slate-200">
-            <h3 className="text-base font-bold text-slate-900">{sec.title}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-slate-600">{sec.body}</p>
-            <p className="mt-2.5 text-xs font-mono-tabular font-semibold text-[#047857]">
-              {sec.highlight}
-            </p>
-          </article>
-        ))}
+      {/* 4-Pillar Mathematical Reference */}
+      <div>
+        <div className="max-w-3xl mb-5">
+          <h2 className="text-lg sm:text-xl font-bold text-slate-900">{t.guideHeading}</h2>
+          <p className="mt-1 text-sm text-slate-600">{t.guideSubheading}</p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
+          {t.guideSections.map((sec) => (
+            <article key={sec.title} className="pt-4 border-t border-slate-200">
+              <h3 className="text-base font-bold text-slate-900">{sec.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">{sec.body}</p>
+              <p className="mt-2.5 text-xs font-mono-tabular font-semibold text-[#047857]">
+                {sec.highlight}
+              </p>
+            </article>
+          ))}
+        </div>
       </div>
 
-      <div className="no-print mt-6 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
+      <div className="no-print pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
         <div className="flex flex-wrap items-center gap-2">
           <span className="font-medium text-slate-700">{t.contextualStudyBookLabel}</span>
           <a
@@ -163,47 +175,28 @@ export const EditorialGuideSection: React.FC<{t: TranslationBundle}> = ({t}) => 
 };
 
 export const FaqSection: React.FC<{t: TranslationBundle}> = ({t}) => {
-  const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
-
   return (
     <section
       id="faq"
       aria-labelledby="faq-heading"
       className="bg-white border border-[#E2E8F0] rounded-xl p-5 sm:p-7"
     >
-      <h2 id="faq-heading" className="text-xl font-bold text-slate-900 mb-4">
+      <h2 id="faq-heading" className="text-xl font-bold text-slate-900 mb-5">
         {t.faqHeading}
       </h2>
 
-      <div className="divide-y divide-slate-200 border-t border-b border-slate-200">
-        {t.faqItems.map((item, idx) => {
-          const isOpen = openFaqIdx === idx;
-          return (
-            <div key={item.question}>
-              <button
-                type="button"
-                aria-expanded={isOpen}
-                onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
-                className="w-full flex items-center justify-between gap-4 py-4 text-left text-sm font-semibold text-slate-900 hover:text-[#1E40AF] transition-colors cursor-pointer"
-              >
-                <span>{item.question}</span>
-                <ChevronDown
-                  className={`w-4 h-4 shrink-0 text-slate-500 transition-transform duration-150 ${
-                    isOpen ? 'rotate-180' : ''
-                  }`}
-                />
-              </button>
-              {isOpen && (
-                <div className="pb-4 text-sm leading-relaxed text-slate-600">
-                  {item.answer}
-                </div>
-              )}
-            </div>
-          );
-        })}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {t.faqItems.map((item) => (
+          <article key={item.question} className="pt-4 border-t border-slate-200 space-y-2">
+            <h3 className="text-sm sm:text-base font-bold text-slate-900">{item.question}</h3>
+            <p className="text-sm leading-relaxed text-slate-600">{item.answer}</p>
+          </article>
+        ))}
       </div>
 
-      <p className="mt-5 text-xs leading-relaxed text-slate-500">{t.disclaimerText}</p>
+      <p className="mt-6 pt-4 border-t border-slate-200 text-xs leading-relaxed text-slate-500">
+        {t.disclaimerText}
+      </p>
     </section>
   );
 };

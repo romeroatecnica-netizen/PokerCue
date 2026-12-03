@@ -42,6 +42,90 @@ export interface GearItem {
   category: 'book' | 'mat' | 'cards' | 'timer';
 }
 
+export type PageRoute = 'home' | 'about' | 'privacy' | 'cookies' | 'legal' | 'contact';
+
+export interface LegalAndTrustBundle {
+  // Navigation & Footer
+  navAbout: string;
+  footerPrivacy: string;
+  footerCookies: string;
+  footerLegal: string;
+  footerContact: string;
+  footerAbout: string;
+  footerCookieSettings: string;
+  backToTool: string;
+
+  // Expanded Editorial Overview & Worked Example (visible in initial DOM)
+  editorialOverviewHeading: string;
+  editorialOverviewP1: string;
+  editorialOverviewP2: string;
+  workedExampleHeading: string;
+  workedExampleBody: string;
+  workedExampleBullets: string[];
+
+  // About Page (?page=about)
+  aboutTitle: string;
+  aboutLead: string;
+  aboutParagraphs: string[];
+  aboutPrinciplesTitle: string;
+  aboutPrinciples: string[];
+
+  // Privacy Policy (?page=privacy)
+  privacyTitle: string;
+  privacyUpdated: string;
+  privacySections: {heading: string; paragraphs: string[]}[];
+  privacyAdSenseOptOutLabel: string;
+  privacyAboutAdsLabel: string;
+
+  // Cookies Policy (?page=cookies)
+  cookiesTitle: string;
+  cookiesUpdated: string;
+  cookiesIntro: string;
+  cookiesTableHeaders: [string, string, string, string];
+  cookiesRows: [string, string, string, string][];
+  cookiesManageTitle: string;
+  cookiesManageBody: string;
+  cookiesManageBtn: string;
+
+  // Legal Notice (?page=legal)
+  legalTitle: string;
+  legalUpdated: string;
+  legalIdentityTitle: string;
+  legalIdentityItems: {label: string; value: string}[];
+  legalSections: {heading: string; body: string}[];
+
+  // Contact Page (?page=contact)
+  contactTitle: string;
+  contactIntro: string;
+  contactReasonsTitle: string;
+  contactReasons: string[];
+  contactDirectEmailLabel: string;
+  contactFormName: string;
+  contactFormEmail: string;
+  contactFormTopic: string;
+  contactTopics: string[];
+  contactFormMessage: string;
+  contactFormSubmit: string;
+  contactFormSuccess: string;
+  contactFormError: string;
+  contactCopyEmailBtn: string;
+  contactEmailCopied: string;
+
+  // GDPR / CMP Banner
+  cmpTitle: string;
+  cmpBody: string;
+  cmpAcceptAll: string;
+  cmpRejectNonEssential: string;
+  cmpConfigure: string;
+  cmpSavePreferences: string;
+  cmpNecessaryLabel: string;
+  cmpNecessaryDesc: string;
+  cmpAdvertisingLabel: string;
+  cmpAdvertisingDesc: string;
+  cmpPrivacyLinkText: string;
+  cmpCookiesLinkText: string;
+}
+
 export interface TranslationBundle {
   seoTitle: string;
   seoDescription: string;
@@ -186,7 +270,6 @@ export interface TranslationBundle {
   deleteSimBtn: string;
 
   // Editorial SEO & FAQ & Gear & Disclaimer
-  adLabel: string;
   gearHeading: string;
   gearSubheading: string;
   gearItems: GearItem[];

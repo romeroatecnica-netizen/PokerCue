@@ -149,7 +149,6 @@ export const LOCALES_WEST: Record<'en' | 'es' | 'fr' | 'de' | 'pt', TranslationB
     loadSimBtn: 'Load',
     deleteSimBtn: 'Delete',
 
-    adLabel: 'Sponsored Placement',
     gearHeading: 'Poker Study & Practice Gear',
     gearSubheading:
       'Curated manuals and physical table equipment for offline probability drills and home study sessions.',
@@ -411,7 +410,6 @@ export const LOCALES_WEST: Record<'en' | 'es' | 'fr' | 'de' | 'pt', TranslationB
     loadSimBtn: 'Cargar',
     deleteSimBtn: 'Eliminar',
 
-    adLabel: 'Espacio Patrocinado',
     gearHeading: 'Material Recomendado de Estudio y Práctica',
     gearSubheading:
       'Manuales de matemática aplicada y equipamiento físico para practicar cálculo de probabilidades en vivo.',
@@ -673,7 +671,6 @@ export const LOCALES_WEST: Record<'en' | 'es' | 'fr' | 'de' | 'pt', TranslationB
     loadSimBtn: 'Charger',
     deleteSimBtn: 'Supprimer',
 
-    adLabel: 'Contenu Sponsorisé',
     gearHeading: 'Matériel d’Étude & Pratique Poker',
     gearSubheading:
       'Manuels mathématiques et accessoires de table pour travailler les probabilités hors ligne.',
@@ -935,7 +932,6 @@ export const LOCALES_WEST: Record<'en' | 'es' | 'fr' | 'de' | 'pt', TranslationB
     loadSimBtn: 'Laden',
     deleteSimBtn: 'Löschen',
 
-    adLabel: 'Gesponserter Hinweis',
     gearHeading: 'Poker-Lernmaterial & Tischzubehör',
     gearSubheading:
       'Fachbücher und praktisches Equipment für Offline-Wahrscheinlichkeitsübungen.',
@@ -1197,7 +1193,6 @@ export const LOCALES_WEST: Record<'en' | 'es' | 'fr' | 'de' | 'pt', TranslationB
     loadSimBtn: 'Carregar',
     deleteSimBtn: 'Excluir',
 
-    adLabel: 'Espaço Patrocinado',
     gearHeading: 'Material Recomendado de Estudo e Prática',
     gearSubheading:
       'Livros de matemática do pôquer e acessórios de mesa para treinos presenciais.',
